@@ -1,0 +1,310 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Our year together</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,700;0,800;1,500&family=DM+Sans:wght@400;600&display=swap">
+<meta name="claude:search" content="A sparkly red year-in-review page for a couple. It shows the year's special occasions with photos and notes, love messages, a song of the year and wishes for next year. Looks like a Spotify Wrapped style recap or a digital love letter, in deep crimson with glittering stars. The owner can edit every text and photo, then publish.">
+<style id="pagecss">
+/* Layout: one centered column on a glittering crimson ground. Hero, moment cards with photos, letter cards, song, wishes. */
+:root{
+  --bg:#17010a;
+  --bg-2:#2a0412;
+  --ruby:#e3123f;
+  --rose:#ff6b86;
+  --gold:#ffd9a3;
+  --ink:#fff2f4;
+  --mute:#e8a9b6;
+  --line:rgba(255,160,180,.28);
+  --card:rgba(60,4,22,.62);
+  --display:"Bodoni Moda","Didot","Georgia",serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{
+  background:radial-gradient(120% 70% at 50% -10%,#6d0a26 0%,var(--bg-2) 40%,var(--bg) 100%) fixed;
+  color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 96px;
+  min-height:100vh;
+}
+#sparkle{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.f{outline:none}
+.f-block{display:block;white-space:pre-wrap}
+.editing .f{border-bottom:1px dashed rgba(255,217,163,.7);border-radius:2px;min-width:2ch;cursor:text}
+.editing .f:empty::before{content:attr(data-ph);color:var(--mute);opacity:.7}
+.editing .f:focus{background:rgba(255,255,255,.08)}
+
+.hero{padding-top:56px;padding-bottom:32px;text-align:left}
+.kicker{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.hero h1{
+  font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,12vw,5.2rem);line-height:1;margin:.35em 0 .3em;text-wrap:balance;
+  background:linear-gradient(100deg,#fff 0%,#ffd9a3 30%,#ff6b86 55%,#fff 75%,#ffd9a3 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;
+}
+.editing .hero h1 .f{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.sub{font-size:1.1rem;color:var(--mute);max-width:46ch}
+@keyframes shine{to{background-position:-220% 0}}
+
+h2{font-family:var(--display);font-size:1.9rem;font-weight:700;margin:56px 0 20px;display:flex;align-items:center;gap:12px;text-wrap:balance}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.03)}
+.ph{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#4a0618,#2a0412);margin:0}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .add{position:absolute;inset:0;display:grid;place-items:center;border:0;background:transparent;color:var(--gold);font:inherit;cursor:pointer;border:1px dashed var(--gold);margin:10px;border-radius:4px}
+.ph .chg{position:absolute;right:10px;bottom:10px;background:rgba(23,1,10,.8);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.cbody{padding:16px 18px 20px}
+.date{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.ctitle{font-family:var(--display);font-size:1.4rem;font-weight:700;margin:.25em 0 .35em;line-height:1.2}
+.note{color:var(--mute);margin:0}
+
+.letters{display:grid;gap:18px}
+.letter{background:linear-gradient(160deg,rgba(120,8,40,.55),rgba(50,3,20,.7));border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px;position:relative}
+.letter .txt{font-family:var(--display);font-size:1.25rem;line-height:1.5;font-style:italic}
+.letter .sign{margin-top:14px;color:var(--gold);font-size:.9rem}
+
+.song{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+.disc{width:84px;height:84px;border-radius:50%;flex:none;background:conic-gradient(from 0deg,#e3123f,#ffd9a3,#e3123f,#8a0a28,#e3123f);position:relative;animation:spin 9s linear infinite}
+.disc::after{content:"";position:absolute;inset:34px;border-radius:50%;background:var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song .meta{min-width:0;flex:1 1 200px}
+.song .st{font-family:var(--display);font-size:1.5rem;font-weight:700;line-height:1.2}
+.song .sa{color:var(--gold)}
+.song .sn{color:var(--mute);margin-top:6px}
+
+.wishes{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:w}
+.wishes li{display:flex;gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.wishes li::before{content:"\2726";color:var(--gold);flex:none}
+.wishes .f{flex:1;min-width:0}
+
+.end{margin:64px 0 0;text-align:center;font-family:var(--display);font-size:1.6rem;color:var(--gold)}
+.end small{display:block;font-family:var(--body);font-size:.85rem;color:var(--mute);margin-top:6px}
+
+.x{position:absolute;top:10px;right:10px;z-index:2;background:rgba(23,1,10,.85);color:var(--ink);border:1px solid var(--line);border-radius:999px;font:inherit;font-size:.8rem;padding:4px 11px;cursor:pointer}
+.addbtn{margin-top:16px;background:transparent;color:var(--gold);border:1px dashed var(--gold);border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(0deg,rgba(23,1,10,.96),rgba(23,1,10,.7) 70%,transparent)}
+.btn{font:inherit;font-weight:600;border-radius:999px;padding:11px 22px;border:1px solid var(--line);background:rgba(60,4,22,.9);color:var(--ink);cursor:pointer}
+.btn.main{background:linear-gradient(120deg,#e3123f,#ff5c7a);border-color:transparent;color:#fff}
+.btn:focus-visible,.x:focus-visible,.addbtn:focus-visible,.ph .add:focus-visible,.ph .chg:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hint{width:100%;text-align:center;font-size:.82rem;color:var(--mute);margin:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:6;background:#fff2f4;color:#3a0212;padding:10px 18px;border-radius:999px;font-size:.9rem;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:reduce){.hero h1,.disc{animation:none}}
+</style>
+<div id="app"></div>
+<canvas id="sparkle" aria-hidden="true"></canvas>
+<script type="application/json" id="state">{"to":"Their name","kicker":"2026, wrapped","title":"Our year together","sub":"Every trip, every birthday, every ordinary Tuesday that turned out to be a good one. Here is the year, just for you.","occasions":[{"id":"o1","date":"14 Feb","title":"Valentine's Day","note":"Add what you did, what you ate, what made you laugh.","img":""},{"id":"o2","date":"Your birthday","title":"The day was all yours","note":"Write the moment you remember best.","img":""},{"id":"o3","date":"Our anniversary","title":"Another year of us","note":"Tell them what this one meant.","img":""},{"id":"o4","date":"31 Dec","title":"Ringing in the new year","note":"Where you were and who you wanted next to you.","img":""}],"messages":[{"id":"m1","text":"Write the thing you never say out loud. It can be short.","sign":"Yours, always"}],"song":{"title":"Our song of 2026","artist":"Artist name","note":"Why this one is ours."},"wishes":["More slow mornings together","One big trip we plan properly","Keep choosing each other"],"end":"Here's to 2027"}</script>
+<script id="code">
+(function(){
+var $=function(s){return document.querySelector(s)};
+var state=JSON.parse($('#state').textContent);
+var snapshot=JSON.stringify(state);
+var editing=false,artifact=null,assets=null,pendingIdx=-1;
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return 'i'+Math.random().toString(36).slice(2,8)}
+function safeSrc(u){u=String(u||'');return (u.indexOf('/_blob/')===0||u.indexOf('data:image/')===0||u.indexOf('https://')===0)?u:''}
+
+function setPath(path,val){
+  var p=path.split('.'),o=state;
+  for(var i=0;i<p.length-1;i++)o=o[p[i]];
+  o[p[p.length-1]]=val;
+}
+function F(path,text,ph,block,cls){
+  var ce=editing?' contenteditable="true" spellcheck="false"':'';
+  return '<span class="f'+(block?' f-block':'')+(cls?' '+cls:'')+'" data-p="'+path+'" data-ph="'+esc(ph)+'"'+ce+'>'+esc(text)+'</span>';
+}
+function X(act,i,label){return editing?'<button class="x" data-act="'+act+'" data-i="'+i+'">'+label+'</button>':''}
+
+function render(){
+  var s=state;
+  var h='<div class="wrap'+(editing?' editing':'')+'">';
+  h+='<header class="hero"><div class="kicker">'+F('kicker',s.kicker,'Small label')+' &middot; for '+F('to',s.to,'Their name')+'</div>';
+  h+='<h1>'+F('title',s.title,'Title')+'</h1>';
+  h+='<p class="sub">'+F('sub',s.sub,'A line to open with',true)+'</p></header>';
+
+  h+='<h2>Our moments</h2><div class="grid">';
+  s.occasions.forEach(function(o,i){
+    var src=safeSrc(o.img),ph='';
+    if(src){ph='<figure class="ph"><img src="'+esc(src)+'" alt="">'+(editing?'<button class="chg" data-act="photo" data-i="'+i+'">Change photo</button>':'')+'</figure>'}
+    else if(editing){ph='<figure class="ph"><button class="add" data-act="photo" data-i="'+i+'">+ Add a photo</button></figure>'}
+    h+='<article class="card">'+X('del-occ',i,'Remove')+ph+'<div class="cbody"><div class="date">'+F('occasions.'+i+'.date',o.date,'Date')+'</div>'+
+       '<div class="ctitle">'+F('occasions.'+i+'.title',o.title,'Occasion',true)+'</div>'+
+       '<p class="note">'+F('occasions.'+i+'.note',o.note,'What happened',true)+'</p></div></article>';
+  });
+  h+='</div>';
+  if(editing)h+='<button class="addbtn" data-act="add-occ">+ Add an occasion</button>';
+
+  h+='<h2>Things I want you to know</h2><div class="letters">';
+  s.messages.forEach(function(m,i){
+    h+='<div class="letter">'+X('del-msg',i,'Remove')+'<div class="txt">'+F('messages.'+i+'.text',m.text,'Write your message',true)+'</div>'+
+       '<div class="sign">'+F('messages.'+i+'.sign',m.sign,'Sign off')+'</div></div>';
+  });
+  h+='</div>';
+  if(editing)h+='<button class="addbtn" data-act="add-msg">+ Add a message</button>';
+
+  h+='<h2>Song of the year</h2><div class="song"><div class="disc" aria-hidden="true"></div><div class="meta">'+
+     '<div class="st">'+F('song.title',s.song.title,'Song title')+'</div>'+
+     '<div class="sa">'+F('song.artist',s.song.artist,'Artist')+'</div>'+
+     '<div class="sn">'+F('song.note',s.song.note,'Why it is yours',true)+'</div></div></div>';
+
+  h+='<h2>Wishes for 2027</h2><ul class="wishes">';
+  s.wishes.forEach(function(w,i){
+    h+='<li>'+F('wishes.'+i,w,'A wish')+(editing?'<button class="x" style="position:static" data-act="del-wish" data-i="'+i+'">Remove</button>':'')+'</li>';
+  });
+  h+='</ul>';
+  if(editing)h+='<button class="addbtn" data-act="add-wish">+ Add a wish</button>';
+
+  h+='<div class="end">'+F('end',s.end,'Closing line')+'</div></div>';
+  h+=barHtml();
+  $('#app').innerHTML=h;
+}
+function barHtml(){
+  if(!artifact)return '';
+  if(!editing)return '<div class="bar"><button class="btn main" data-act="edit">Edit this page</button></div>';
+  return '<div class="bar"><p class="hint">Tap any text to change it. Sample wording is there to replace.</p><button class="btn" data-act="cancel">Cancel</button><button class="btn main" data-act="save">Save and publish</button></div>';
+}
+function toast(msg){
+  var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);
+  setTimeout(function(){t.remove()},3600);
+}
+
+/* photos */
+function shrink(file,max,q){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      var r=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+      c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function(b){b?res(b):rej(new Error('encode'))},'image/jpeg',q);
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('read'))};
+    img.src=url;
+  });
+}
+function blobToDataUrl(b){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(b)})}
+async function handleFile(file){
+  if(!file||pendingIdx<0)return;
+  var i=pendingIdx;pendingIdx=-1;
+  try{
+    if(assets){
+      var b=await shrink(file,1600,0.82);
+      var up=await assets.upload(b);
+      state.occasions[i].img=up.url;
+    }else{
+      var b2=await shrink(file,720,0.7);
+      state.occasions[i].img=await blobToDataUrl(b2);
+    }
+    render();
+  }catch(e){toast('That photo could not be added. Try a JPEG or PNG.')}
+}
+
+/* publish: rebuild the whole document in the publish skeleton */
+function buildDoc(){
+  var reset=':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+  var closeS='<'+'/script>';
+  var content=
+    '<title>'+document.title+'</title>\n'+
+    '<meta name="claude:viewport-fit-sides" content="cover">\n'+
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,700;0,800;1,500&family=DM+Sans:wght@400;600&display=swap">\n'+
+    '<meta name="claude:search" content="'+esc($('meta[name="claude:search"]').getAttribute('content'))+'">\n'+
+    '<style id="pagecss">'+$('#pagecss').textContent+'</style>\n'+
+    '<div id="app"></div>\n<canvas id="sparkle" aria-hidden="true"></canvas>\n'+
+    '<script type="application/json" id="state">'+JSON.stringify(state).replace(/</g,'\\u003c')+closeS+'\n'+
+    '<script id="code">'+$('#code').textContent+closeS;
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+reset+'</style></head><body>'+content+'</body></html>';
+}
+async function save(){
+  var btn=document.querySelector('[data-act="save"]');
+  if(btn){btn.disabled=true;btn.textContent='Publishing...'}
+  try{await artifact.publish(buildDoc())}
+  catch(e){
+    if(btn){btn.disabled=false;btn.textContent='Save and publish'}
+    toast(e&&e.code==='conflict'?'Someone else saved first. The page will reload.':'Could not save. Try again in a moment.');
+  }
+}
+
+/* events */
+var app=$('#app');
+app.addEventListener('input',function(e){
+  var el=e.target.closest&&e.target.closest('[data-p]');
+  if(el&&editing)setPath(el.dataset.p,el.innerText.replace(/\n$/,''));
+});
+app.addEventListener('paste',function(e){
+  var el=e.target.closest&&e.target.closest('[data-p]');
+  if(!el||!editing)return;
+  e.preventDefault();
+  var t=(e.clipboardData||window.clipboardData).getData('text/plain');
+  document.execCommand('insertText',false,t);
+});
+app.addEventListener('keydown',function(e){
+  var el=e.target.closest&&e.target.closest('[data-p]');
+  if(el&&editing&&e.key==='Enter'&&!el.classList.contains('f-block')){e.preventDefault()}
+});
+app.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;
+  var a=b.dataset.act,i=+b.dataset.i;
+  if(a==='edit'){editing=true;render()}
+  else if(a==='cancel'){state=JSON.parse(snapshot);editing=false;render()}
+  else if(a==='save'){save()}
+  else if(a==='add-occ'){state.occasions.push({id:uid(),date:'Date',title:'New occasion',note:'What happened.',img:''});render()}
+  else if(a==='del-occ'){state.occasions.splice(i,1);render()}
+  else if(a==='add-msg'){state.messages.push({id:uid(),text:'',sign:'Yours'});render()}
+  else if(a==='del-msg'){state.messages.splice(i,1);render()}
+  else if(a==='add-wish'){state.wishes.push('');render()}
+  else if(a==='del-wish'){state.wishes.splice(i,1);render()}
+  else if(a==='photo'){pendingIdx=i;picker.value='';picker.click()}
+});
+var picker=document.createElement('input');
+picker.type='file';picker.accept='image/*';picker.id='photo-picker';picker.hidden=true;
+picker.addEventListener('change',function(){handleFile(picker.files&&picker.files[0])});
+document.body.appendChild(picker);
+
+render();
+(async function(){
+  try{
+    if(window.claude&&claude.use){
+      artifact=await claude.use('artifact');
+      assets=await claude.use('assets');
+      if(artifact)render();
+    }
+  }catch(e){}
+})();
+
+/* sparkles */
+(function(){
+  var cv=$('#sparkle'),ctx=cv.getContext('2d'),W=0,H=0,P=[],reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    var d=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+    var n=W<600?46:90;P=[];
+    for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:1.6+Math.random()*5,ph:Math.random()*6.28,sp:.6+Math.random()*1.6,vy:.08+Math.random()*.2,c:Math.random()<.5?'#ffe7bd':(Math.random()<.5?'#ff8aa0':'#ffffff')});
+  }
+  function star(x,y,r,a,c){
+    ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();
+    ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r);
+    ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill();
+  }
+  function frame(t){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){
+      var p=P[i],a=.25+.75*Math.abs(Math.sin(p.ph+t/1000*p.sp));
+      if(!reduce){p.y-=p.vy;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}}
+      star(p.x,p.y,p.r*(.6+.4*a),a*.9,p.c);
+    }
+    ctx.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  size();window.addEventListener('resize',function(){size();if(reduce)frame(0)});
+  frame(0);if(!reduce)requestAnimationFrame(frame);
+})();
+})();
+</script>
+
+</body></html>
